@@ -67,7 +67,7 @@ const imgCls = (f: string) => ['w-full rounded-md', f === 'completo' ? 'mx-auto 
 
   {e.portadaVideo ? (
     <div class="mx-auto max-w-[1280px] px-6">
-      <video class="aspect-[16/9] w-full rounded-md bg-slate-100 object-cover" autoplay muted playsinline preload="metadata" poster={videoPoster || portada || undefined} width="1920" height="1080" aria-label={`Animación de apertura del proyecto ${e.titulo}`} data-apertura>
+      <video class="aspect-[16/9] w-full rounded-md bg-slate-100 object-cover" autoplay muted loop playsinline preload="metadata" poster={videoPoster || portada || undefined} width="1920" height="1080" aria-label={`Animación de apertura del proyecto ${e.titulo}`} data-apertura>
         {videoMobile && <source src={videoMobile} media="(max-width: 767px)" type="video/mp4" />}
         <source src={e.portadaVideo} type="video/mp4" />
       </video>
