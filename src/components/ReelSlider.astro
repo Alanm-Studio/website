@@ -10,7 +10,7 @@ const { items, label = 'Reels, desplazable' } = Astro.props as { items: Item[]; 
       <li class="rs-slide flex-[0_0_62%] snap-start sm:flex-[0_0_260px]">
         <a class="rs-card flex flex-col gap-4 text-navy" href={it.link || undefined} target="_blank" rel="noreferrer">
           <span class="rs-media relative block aspect-[9/16] overflow-hidden rounded-[18px] bg-slate-100">
-            <img class="rs-img absolute inset-0 h-full w-full object-cover" src={it.portada} alt={it.alt || it.titulo} width="600" height="1066" decoding="async" />
+            <img class="rs-img absolute inset-0 h-full w-full object-cover" src={it.portada} alt={it.alt || it.titulo} width="600" height="1066" loading="lazy" decoding="async" />
             {it.chip && <span class="absolute top-3 left-3 rounded-full bg-white px-2.5 py-1.5 text-xs font-bold shadow">{it.chip}</span>}
             {it.play !== false && (
               <span class="rs-play absolute right-3 bottom-3 flex h-12 w-12 items-center justify-center rounded-full bg-white pl-[3px] text-navy shadow-lg" aria-hidden="true">

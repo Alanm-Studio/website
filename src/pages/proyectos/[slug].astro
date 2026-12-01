@@ -1,4 +1,5 @@
 ---
+import { existsSync } from 'node:fs';
 import Markdoc from '@markdoc/markdoc';
 import Site from '../../layouts/Site.astro';
 import { getProyectos } from '../../lib/cms';
@@ -20,6 +21,8 @@ const html = Markdoc.renderers.html(Markdoc.transform(contenido.node));
 const SERV: Record<string, string> = { marketing: 'Marketing', marca: 'Marca', 'sistema-visual': 'Sistema visual', editorial: 'Editorial', web: 'Web' };
 const servicios = [p.servicioTitulo, ...e.otrosServicios.filter((s) => s !== p.servicio).map((s) => SERV[s])];
 const portada = e.portada;
+const videoPoster = e.portadaVideo && existsSync(`public${e.portadaVideo.replace(/\.mp4$/, '-poster.webp')}`) ? e.portadaVideo.replace(/\.mp4$/, '-poster.webp') : undefined;
+const videoMobile = e.portadaVideo && existsSync(`public${e.portadaVideo.replace(/\.mp4$/, '-mobile.mp4')}`) ? e.portadaVideo.replace(/\.mp4$/, '-mobile.mp4') : undefined;
 const galeria = e.galeria.filter((g) => g.imagen && g.imagen !== portada);
 
 function embed(url?: string | null) {
@@ -64,11 +67,14 @@ const imgCls = (f: string) => ['w-full rounded-md', f === 'completo' ? 'mx-auto 
 
   {e.portadaVideo ? (
     <div class="mx-auto max-w-[1280px] px-6">
-      <video src={e.portadaVideo} class="aspect-[16/9] w-full rounded-md bg-slate-100 object-cover" autoplay muted playsinline preload="auto" aria-label={`Animación de apertura del proyecto ${e.titulo}`} data-apertura></video>
+      <video class="aspect-[16/9] w-full rounded-md bg-slate-100 object-cover" autoplay muted playsinline preload="metadata" poster={videoPoster || portada || undefined} width="1920" height="1080" aria-label={`Animación de apertura del proyecto ${e.titulo}`} data-apertura>
+        {videoMobile && <source src={videoMobile} media="(max-width: 767px)" type="video/mp4" />}
+        <source src={e.portadaVideo} type="video/mp4" />
+      </video>
     </div>
   ) : portada && (
     <div class="mx-auto max-w-[1280px] px-6">
-      <img src={portada} alt={`Portada del proyecto ${e.titulo}`} class="aspect-[16/8] w-full rounded-md object-cover" />
+      <img src={portada} alt={`Portada del proyecto ${e.titulo}`} fetchpriority="high" decoding="async" class="aspect-[16/8] w-full rounded-md object-cover" />
     </div>
   )}
 
