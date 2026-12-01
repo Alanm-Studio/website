@@ -27,7 +27,7 @@ const imagen = (label: string, carpeta: string, description?: string) =>
 const seo = (carpeta: string) =>
   fields.object(
     {
-      titulo: fields.text({ label: 'Título para Google', description: 'Ideal: hasta 60 caracteres. Si queda vacío, se usa el título de la página.', validation: { length: { max: 70 } } }),
+      titulo: fields.text({ label: 'Título para Google', description: 'Ideal: hasta 60 caracteres. Si queda vacío, se usa el título de la página.', validation: { length: { max: 80 } } }),
       descripcion: fields.text({ label: 'Descripción para Google', description: 'Ideal: entre 120 y 160 caracteres.', multiline: true, validation: { length: { max: 180 } } }),
       imagen: fields.image({ label: 'Imagen para compartir (1200 × 630)', description: 'La que aparece al compartir el link en WhatsApp, LinkedIn, etc.', directory: `public/images/${carpeta}`, publicPath: `/images/${carpeta}/` }),
       noindex: fields.checkbox({ label: 'Ocultar de Google', defaultValue: false }),

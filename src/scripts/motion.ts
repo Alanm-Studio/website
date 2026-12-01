@@ -50,6 +50,9 @@ function reveal() {
       mask: porLetra ? 'chars' : 'words',
       charsClass: 'rvc',
       wordsClass: 'rvw',
+      // aria-label solo vale en encabezados; en p/span sería un atributo prohibido.
+      aria: /^H[1-6]$/.test(el.tagName) ? 'auto' : 'none',
+      tag: 'span',
       autoSplit: true,
       onSplit(self) {
         gsap.set(el, { visibility: 'visible' });
@@ -63,22 +66,34 @@ function reveal() {
       },
     });
   });
-  document.querySelectorAll<HTMLElement>(PARRAFOS).forEach((el) => {
-    if (!visible(el)) return;
-    SplitText.create(el, {
-      type: 'words',
-      autoSplit: true,
-      onSplit(self) {
-        gsap.set(el, { visibility: 'visible' });
-        return gsap.fromTo(self.words, { opacity: 0.14 }, {
-          opacity: 1,
-          ease: 'none',
-          stagger: 0.1,
-          scrollTrigger: { trigger: el, scroller: scrollerDe(el), start: 'top 92%', end: 'bottom 55%', scrub: true },
-        });
-      },
+  // Los párrafos se atenúan recién cuando la persona empieza a recorrer la página:
+  // así el texto se lee completo (y con buen contraste) hasta que hay scroll.
+  let parrafosListos = false;
+  const parrafos = () => {
+    if (parrafosListos) return;
+    parrafosListos = true;
+    ['wheel', 'touchmove', 'keydown', 'scroll'].forEach((ev) => removeEventListener(ev, parrafos));
+    document.querySelectorAll<HTMLElement>(PARRAFOS).forEach((el) => {
+      if (!visible(el)) return;
+      SplitText.create(el, {
+        type: 'words',
+        aria: 'none',
+        tag: 'span',
+        autoSplit: true,
+        onSplit(self) {
+          gsap.set(el, { visibility: 'visible' });
+          return gsap.fromTo(self.words, { opacity: 0.14 }, {
+            opacity: 1,
+            ease: 'none',
+            stagger: 0.1,
+            scrollTrigger: { trigger: el, scroller: scrollerDe(el), start: 'top 92%', end: 'bottom 55%', scrub: true },
+          });
+        },
+      });
     });
-  });
+    ScrollTrigger.refresh();
+  };
+  ['wheel', 'touchmove', 'keydown', 'scroll'].forEach((ev) => addEventListener(ev, parrafos, { passive: true }));
 }
 
 // ALANMARINO del footer: las letras suben una por una desde abajo cuando aparece.
