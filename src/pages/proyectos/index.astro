@@ -28,7 +28,6 @@ const site = Astro.site!;
     <div class="flex flex-col md:flex-row md:gap-10 md:pr-12">
       <!-- Izquierda -->
       <div class="left-col order-2 min-w-0 px-5 pt-8 pb-24 md:sticky md:top-20 md:order-1 md:h-[calc(100vh-5rem)] md:max-h-[920px] md:min-h-[560px] md:basis-[40%] lg:basis-[30%] md:self-start md:overflow-y-auto md:pt-12 md:pr-0 md:pl-12 md:pb-16" data-left data-no-reveal>
-        <p class="m-0 mb-10 text-[15px] text-[#A9B6CC] md:mb-12"><span class="font-bold text-cyan" data-city>Trenque Lauquen</span> · <span data-clock>--:--</span></p>
 
         <section aria-labelledby="about-t" data-stack class="mb-10 rounded-[14px] bg-[#15264A] p-6 md:mb-14 md:p-7">
           <h2 id="about-t" class="m-0 mb-2.5 text-sm font-bold text-cyan">Sobre nosotros</h2>
@@ -162,15 +161,6 @@ const site = Astro.site!;
 
 <script>
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  // Reloj del estudio (Argentina), alterna la ciudad cada 5 s.
-  const clock = document.querySelector('[data-clock]');
-  const city = document.querySelector('[data-city]');
-  const cities = ['Trenque Lauquen', 'Buenos Aires'];
-  let ci = 0, ticks = 0;
-  const fmt = new Intl.DateTimeFormat('es-AR', { hour: '2-digit', minute: '2-digit', second: '2-digit', timeZone: 'America/Argentina/Buenos_Aires' });
-  const tick = () => { if (clock) clock.textContent = fmt.format(new Date()); if (++ticks % 5 === 0 && city) city.textContent = cities[(ci = 1 - ci)]; };
-  tick(); setInterval(tick, 1000);
 
   // Carrusel ambiental: fundido entre imágenes; se pausa con el botón.
   const imgs = [...document.querySelectorAll<HTMLImageElement>('.pool-img')];
