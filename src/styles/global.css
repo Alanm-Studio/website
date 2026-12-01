@@ -1,6 +1,9 @@
 @import "tailwindcss";
 
 /* Tokens de marca (fuente: alan-marino-tokens.json). Usar solo estos valores. */
+@font-face { font-family: "Suisse Intl"; src: url("/fonts/suisse-intl-semibold.woff2") format("woff2"); font-weight: 600; font-style: normal; font-display: swap; }
+@font-face { font-family: "Suisse Intl"; src: url("/fonts/suisse-intl-hairline.woff2") format("woff2"); font-weight: 100; font-style: normal; font-display: swap; }
+
 @theme {
   --color-navy: #183057;
   --color-navy-dark: #0E2240;
@@ -18,7 +21,7 @@
   --color-slate-50: #F3F7F9;
 
   --font-sans: "Helvetica Neue", Helvetica, Arial, sans-serif;
-  --font-display: "Bowlby One", "Helvetica Neue", sans-serif;
+  --font-display: "Suisse Intl", "Helvetica Neue", sans-serif;
 
   --radius-sm: 6px;
   --radius-md: 10px;

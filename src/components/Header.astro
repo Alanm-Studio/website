@@ -16,8 +16,8 @@ const isCurrent = (href: string) => !href.includes('#') && (path === href || pat
 ---
 <header class:list={["sticky top-0 z-40 border-b", dark ? "border-[#1C305A] bg-[#0D1830]" : "border-slate-200 bg-white", Astro.props.class]}>
   <div class:list={["flex items-center justify-between gap-4 py-2.5", dark ? "px-5 md:h-20 md:px-12 md:py-0" : "mx-auto max-w-[1280px] px-6 md:py-[18px]"]}>
-    <a href="/" aria-label="Alanm, Alan Marino Studio, inicio" class:list={["flex items-center", dark ? "text-white" : "text-navy"]}>
-      <Wordmark short class="text-[25px] md:text-[30px]" />
+    <a href="/" aria-label="alanmarino, Alan Marino Studio, inicio" class:list={["flex items-center text-cyan transition-colors duration-200", dark && "hover:text-white focus-visible:text-white"]}>
+      <Wordmark class="text-[23px] md:text-[27px]" />
     </a>
     <nav aria-label="Principal" class="hidden items-center gap-1 text-base font-medium md:flex">
       {NAV.map((n) => (
@@ -40,7 +40,7 @@ const isCurrent = (href: string) => !href.includes('#') && (path === href || pat
 
   <div id="menu-mobile" class="fixed inset-0 z-50 hidden flex-col overflow-hidden bg-navy text-white" role="dialog" aria-modal="true" aria-label="Menú" data-menu>
     <div class="mm-top flex h-16 flex-none items-center justify-between border-b border-[#34507A] pr-3 pl-6">
-      <a href="/" aria-label="Alanm, Alan Marino Studio, inicio" class="text-white"><Wordmark short class="text-[25px]" /></a>
+      <a href="/" aria-label="alanmarino, Alan Marino Studio, inicio" class="text-cyan transition-colors duration-200 hover:text-white"><Wordmark class="text-[23px]" /></a>
       <button type="button" class="flex h-11 w-11 items-center justify-center rounded-[10px] bg-cyan text-navy" data-menu-close>
         <span class="sr-only">Cerrar menú</span>
         <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
