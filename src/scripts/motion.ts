@@ -68,6 +68,8 @@ function reveal() {
   });
   // Los párrafos se atenúan recién cuando la persona empieza a recorrer la página:
   // así el texto se lee completo (y con buen contraste) hasta que hay scroll.
+  // Mientras tanto se muestran tal cual (si no, quedarían ocultos hasta el primer scroll).
+  document.querySelectorAll<HTMLElement>(PARRAFOS).forEach((el) => { el.style.visibility = 'visible'; });
   let parrafosListos = false;
   const parrafos = () => {
     if (parrafosListos) return;
