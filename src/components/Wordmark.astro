@@ -1,4 +1,5 @@
 ---
+import { LOGO_VIEWBOX, LOGO_PATH } from './logo-path';
 // Logotipo "alanmarino" en Suisse Int'l.
 // fit = true: Hairline, escala al ancho del contenedor (footer gigante).
 // Sin fit: Semibold, para el navbar (short se mantiene por compatibilidad).
@@ -12,5 +13,7 @@ const word = 'alanmarino';
     <text x="0" y="0" fill="currentColor" style="font-family:'Suisse Intl','Helvetica Neue',sans-serif;font-weight:100;font-size:1000px">{letters ? [...word].map((l) => <tspan>{l}</tspan>) : word}</text>
   </svg>
 ) : (
-  <span class:list={['font-display font-semibold leading-none tracking-[-0.01em] whitespace-nowrap', className]} role="img" aria-label={label}>{word}</span>
+  <span class:list={['inline-flex leading-none', className]}>
+    <svg viewBox={LOGO_VIEWBOX} role="img" aria-label={label} class="block h-[0.74em] w-auto" fill="currentColor"><path d={LOGO_PATH} /></svg>
+  </span>
 )}
