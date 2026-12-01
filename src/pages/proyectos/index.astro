@@ -5,12 +5,12 @@ import Wordmark from '../../components/Wordmark.astro';
 import { getProyectos, getServicios } from '../../lib/cms';
 import { breadcrumbJsonLd } from '../../lib/seo';
 
+import sliderProyectos from '../../content/slider-proyectos.json';
 const proyectos = await getProyectos();
 const servicios = await getServicios();
-const pool = proyectos.flatMap((p) => {
-  const imgs = [p.entry.portada, p.entry.miniatura, ...p.entry.galeria.map((g) => g.imagen)].filter(Boolean) as string[];
-  return [...new Set(imgs)].map((src) => ({ src, titulo: p.entry.titulo }));
-});
+// Slider: imágenes elegidas por el estudio (src/content/slider-proyectos.json), solo de proyectos publicados.
+const publicados = new Set(proyectos.map((p) => p.slug));
+const pool = sliderProyectos.filter((s) => publicados.has(s.slug));
 // Aside: todos los proyectos por servicio. Tarjetas de la derecha: solo Marketing. "Ver todos" muestra todo.
 const marketing = proyectos.filter((p) => p.servicio === 'marketing' || p.entry.otrosServicios.includes('marketing'));
 // Aside: proyectos agrupados por servicio (pastilla naranja + lema + tarjetas)

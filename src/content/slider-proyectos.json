@@ -1,0 +1,67 @@
+[
+  {
+    "src": "/images/slider/lens.avif",
+    "titulo": "LENS",
+    "slug": "lens"
+  },
+  {
+    "src": "/images/slider/mariano-martorano.avif",
+    "titulo": "Arq. Mariano Martorano",
+    "slug": "mariano-martorano"
+  },
+  {
+    "src": "/images/slider/stands.avif",
+    "titulo": "Diseño de Stands",
+    "slug": "stand-argentina"
+  },
+  {
+    "src": "/images/slider/ray-bradbury.avif",
+    "titulo": "Ray Bradbury",
+    "slug": "ray-bradbury"
+  },
+  {
+    "src": "/images/slider/conduciendo-juntas.avif",
+    "titulo": "Conduciendo Juntas",
+    "slug": "conduciendo-juntas"
+  },
+  {
+    "src": "/images/slider/mineria.avif",
+    "titulo": "Minería Argentina",
+    "slug": "submarca-mineria"
+  },
+  {
+    "src": "/images/slider/guia-de-negocios.avif",
+    "titulo": "Guía de Negocios",
+    "slug": "faire-des-affaires-en-argentine"
+  },
+  {
+    "src": "/images/slider/jumbo.avif",
+    "titulo": "Jumbo",
+    "slug": "jumbo-cencosud"
+  },
+  {
+    "src": "/images/slider/marca-pais.avif",
+    "titulo": "Argentina",
+    "slug": "argentina-marca-pais"
+  },
+  {
+    "src": "/images/slider/luna-de-agosto.avif",
+    "titulo": "Resto Luna de Agosto",
+    "slug": "luna-de-agosto"
+  },
+  {
+    "src": "/images/slider/argentina-ar.avif",
+    "titulo": "Marca País Argentina",
+    "slug": "argentina-ar"
+  },
+  {
+    "src": "/images/slider/el-conde.avif",
+    "titulo": "El Conde",
+    "slug": "el-conde"
+  },
+  {
+    "src": "/images/slider/icbc.avif",
+    "titulo": "Informe ICBC",
+    "slug": "informe-actividades-icbc"
+  }
+]
