@@ -15,8 +15,8 @@ const dark = !!Astro.props.dark;
 const isCurrent = (href: string) => { if (href.includes('#')) return false; const h = href.replace(/\/$/, '') || '/'; return path === h || path.startsWith(h + '/'); };
 ---
 <header class:list={["sticky top-0 z-40 border-b", dark ? "border-[#1C305A] bg-[#0D1830]" : "border-slate-200 bg-white", Astro.props.class]}>
-  <div class:list={["flex items-center justify-between gap-4 py-2.5", dark ? "px-5 md:h-20 md:px-12 md:py-0" : "mx-auto max-w-[1280px] px-6 md:py-[18px]"]}>
-    <a href="/" aria-label="alanmarino, Alan Marino Studio, inicio" class:list={["flex items-center text-cyan transition-colors duration-200", dark && "hover:text-white focus-visible:text-white"]}>
+  <div class:list={["flex items-center justify-between gap-4 py-2.5", dark ? "px-5 md:h-16 md:px-12 md:py-0" : "mx-auto max-w-[1280px] px-6 md:py-2.5"]}>
+    <a href="/" aria-label="alanmarino, Alan Marino Studio, inicio" class:list={["flex items-center text-cyan transition-colors duration-200", dark ? "hover:text-white focus-visible:text-white" : "hover:text-navy focus-visible:text-navy"]}>
       <Wordmark class="text-[23px] md:text-[27px]" />
     </a>
     <nav aria-label="Principal" class="hidden items-center gap-1 text-base font-medium md:flex">

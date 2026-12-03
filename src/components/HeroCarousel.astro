@@ -1,7 +1,7 @@
 ---
-// Carrusel de proyectos destacados (debajo del hero de Inicio).
+// Carrusel con todos los proyectos (debajo del hero de Inicio).
 import { getProyectos } from '../lib/cms';
-const proyectos = (await getProyectos()).filter((p) => p.entry.destacado && (p.entry.miniatura || p.entry.portada));
+const proyectos = (await getProyectos()).filter((p) => p.entry.miniatura || p.entry.portada);
 ---
 {proyectos.length > 0 && (
 <section aria-label="Proyectos destacados" class="pt-2 pb-16 md:pb-24">
