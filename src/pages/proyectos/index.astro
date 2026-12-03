@@ -22,7 +22,7 @@ const initials = (t: string) => t.split(/\s+/).filter(Boolean).slice(0, 2).map((
 const site = Astro.site!;
 ---
 <Site title="Proyectos de diseño y branding" footerTone="light" mobileOnlyChrome headerDark description="Proyectos de marca, redes sociales, diseño editorial, sistema visual y web para LENS, Cencosud, PromArgentina, ICBC y más. Alan Marino Studio, Trenque Lauquen."
-  jsonLd={breadcrumbJsonLd(site, [{ nombre: 'Inicio', path: '/' }, { nombre: 'Proyectos', path: '/proyectos' }])}>
+  jsonLd={breadcrumbJsonLd(site, [{ nombre: 'Inicio', path: '/' }, { nombre: 'Proyectos', path: '/proyectos/' }])}>
   <a href="#lista" class="skip-link">Saltar a la lista de proyectos</a>
   <div class="min-h-screen bg-[#0D1830] text-[#F3F6FB]">
     <div class="flex flex-col md:flex-row md:gap-10 md:pr-12">
@@ -47,7 +47,7 @@ const site = Astro.site!;
                 </span>
               </div>
               {items.length > 0 ? items.map((p) => (
-                <a href={`/proyectos/${p.slug}`} class="pcard flex items-center gap-[18px] rounded-[14px] bg-[#15264A] px-5 py-[18px]" data-stack>
+                <a href={`/proyectos/${p.slug}/`} class="pcard flex items-center gap-[18px] rounded-[14px] bg-[#15264A] px-5 py-[18px]" data-stack>
                   <span aria-hidden="true" class="flex h-16 w-16 flex-none items-center justify-center overflow-hidden rounded-[10px] bg-[#1C305A]">
                     {p.entry.logo ? <img src={p.entry.logo} alt="" class="max-h-[34px] max-w-[46px]" />
                       : p.entry.miniatura ? <img src={p.entry.miniatura} alt="" class="h-full w-full object-cover" loading="lazy" />
@@ -87,7 +87,7 @@ const site = Astro.site!;
           </div>
           <div class="grid grid-cols-2 gap-x-3 gap-y-4 md:grid-cols-4 md:gap-x-5 md:gap-y-6">
             {otros.map((p) => (
-              <a href={`/proyectos/${p.slug}`} class="ocard flex min-w-0 flex-col gap-2.5 rounded-[14px] border border-white/8 bg-white/6 px-2 pt-2 pb-3">
+              <a href={`/proyectos/${p.slug}/`} class="ocard flex min-w-0 flex-col gap-2.5 rounded-[14px] border border-white/8 bg-white/6 px-2 pt-2 pb-3">
                 <span class="block aspect-[4/5] overflow-hidden rounded-[10px] bg-[#15264A]">
                   <img src={p.entry.miniatura || p.entry.portada} alt={p.entry.galeria[0]?.alt || p.entry.titulo} loading="lazy" decoding="async" class="oimg h-full w-full object-cover" />
                 </span>
@@ -121,7 +121,7 @@ const site = Astro.site!;
         <p class="my-12 hidden text-[22px] text-[#C9D3E3]" data-empty>No encontramos proyectos. Probá con marca, editorial o un nombre.</p>
         <div class="grid grid-cols-2 gap-x-5 gap-y-8 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
           {proyectos.map((p) => (
-            <a href={`/proyectos/${p.slug}`} class="tile flex flex-col gap-3.5"
+            <a href={`/proyectos/${p.slug}/`} class="tile flex flex-col gap-3.5"
               data-text={[p.entry.titulo, p.entry.cliente, p.servicioTitulo].join(' ')}
               data-srv={[p.servicio, ...p.entry.otrosServicios].join(' ')}>
               <span class="block aspect-[4/5] overflow-hidden rounded-[14px] bg-[#15264A]">

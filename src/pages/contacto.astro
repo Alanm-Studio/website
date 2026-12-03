@@ -3,13 +3,13 @@ import Site from '../layouts/Site.astro';
 import Icon from '../components/Icon.astro';
 import { getAjustes, breadcrumbJsonLd } from '../lib/seo';
 const a = await getAjustes();
-const mail = a?.email ? `mailto:${a.email}` : '/contacto';
+const mail = a?.email ? `mailto:${a.email}` : '/contacto/';
 const wa = a?.whatsapp ? `https://wa.me/${a.whatsapp.replace(/\D/g, '')}?text=${encodeURIComponent('¡Hola! Quiero hablar sobre un proyecto.')}` : null;
 const hablar = wa ?? mail;
 const site = Astro.site!;
 ---
 <Site title="Contacto y presupuesto" description="¿Tenés un proyecto en mente? Escribinos por WhatsApp o mail y armamos una propuesta a medida. Estudio de diseño en Trenque Lauquen, para todo el país." footerCta={false}
-  jsonLd={breadcrumbJsonLd(site, [{ nombre: 'Inicio', path: '/' }, { nombre: 'Contacto', path: '/contacto' }])}>
+  jsonLd={breadcrumbJsonLd(site, [{ nombre: 'Inicio', path: '/' }, { nombre: 'Contacto', path: '/contacto/' }])}>
   <section class="bg-white text-navy">
     <div class="mx-auto flex max-w-[1280px] flex-col gap-8 px-6 pt-10 pb-12 md:gap-12 md:pt-24 md:pb-20">
       <div class="flex flex-wrap items-end justify-between gap-x-12 gap-y-6">

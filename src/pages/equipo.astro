@@ -5,7 +5,7 @@ import { breadcrumbJsonLd } from '../lib/seo';
 const equipo = await getEquipo();
 const site = Astro.site!;
 const jsonLd = [
-  breadcrumbJsonLd(site, [{ nombre: 'Inicio', path: '/' }, { nombre: 'Equipo', path: '/equipo' }]),
+  breadcrumbJsonLd(site, [{ nombre: 'Inicio', path: '/' }, { nombre: 'Equipo', path: '/equipo/' }]),
   ...equipo.map(({ entry }) => ({ '@context': 'https://schema.org', '@type': 'Person', name: entry.nombre, jobTitle: entry.rol, worksFor: { '@id': new URL('/#estudio', site).href }, ...(entry.linkedin ? { sameAs: [entry.linkedin] } : {}) })),
 ];
 const tint = ['bg-[#DDF4FA]', 'bg-slate-100'];

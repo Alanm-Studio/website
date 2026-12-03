@@ -40,9 +40,9 @@ const reels = e.reels ?? [];
 const video = embed(e.video);
 const site = Astro.site!;
 const jsonLd = [
-  breadcrumbJsonLd(site, [{ nombre: 'Inicio', path: '/' }, { nombre: 'Proyectos', path: '/proyectos' }, { nombre: e.titulo, path: `/proyectos/${p.slug}` }]),
+  breadcrumbJsonLd(site, [{ nombre: 'Inicio', path: '/' }, { nombre: 'Proyectos', path: '/proyectos/' }, { nombre: e.titulo, path: `/proyectos/${p.slug}/` }]),
   {
-    '@context': 'https://schema.org', '@type': 'CreativeWork', name: e.titulo, url: new URL(`/proyectos/${p.slug}`, site).href,
+    '@context': 'https://schema.org', '@type': 'CreativeWork', name: e.titulo, url: new URL(`/proyectos/${p.slug}/`, site).href,
     image: (portada || e.miniatura) ? new URL((portada || e.miniatura)!, site).href : undefined,
     creator: { '@id': new URL('/#estudio', site).href }, dateCreated: e.anio ? String(e.anio) : undefined,
     about: servicios, sourceOrganization: e.cliente ? { '@type': 'Organization', name: e.cliente } : undefined,
@@ -59,7 +59,7 @@ const imgCls = (f: string) => ['w-full rounded-md', f === 'completo' ? 'mx-auto 
   image={e.seo?.imagen || portada || e.miniatura} type="article" noindex={e.seo?.noindex} jsonLd={jsonLd}>
   <section class="mx-auto flex max-w-[1280px] flex-col gap-6 px-6 pt-10 pb-8 md:pt-12 md:pb-10">
     <nav aria-label="Ruta" class="flex items-center gap-2 text-[15px] text-slate-500">
-      <a href="/proyectos" class="py-2 text-navy underline underline-offset-4 hover:text-cyan-text">Proyectos</a><span aria-hidden="true">/</span><span>{p.servicioTitulo}</span>
+      <a href="/proyectos/" class="py-2 text-navy underline underline-offset-4 hover:text-cyan-text">Proyectos</a><span aria-hidden="true">/</span><span>{p.servicioTitulo}</span>
     </nav>
     <h1 class="m-0 text-[clamp(48px,7vw,96px)] leading-[.98] font-bold tracking-[-0.035em]">{e.titulo}</h1>
     <div class="flex flex-wrap gap-2">{servicios.map((s) => <span class="rounded-md bg-cyan-tint px-3.5 py-2 text-sm font-bold" data-reveal="title">{s}</span>)}</div>
@@ -136,9 +136,9 @@ const imgCls = (f: string) => ['w-full rounded-md', f === 'completo' ? 'mx-auto 
   {prev && next && prev.slug !== p.slug && (
     <nav aria-label="Otros proyectos" class="border-t border-slate-200">
       <div class="mx-auto flex max-w-[1280px] flex-wrap items-center justify-between gap-6 px-6 py-10">
-        <a href={`/proyectos/${prev.slug}`} class="flex flex-col gap-1 py-2 text-navy"><span class="text-sm text-slate-500" data-reveal="title">Anterior</span><span class="text-[22px] font-bold" data-reveal="title">{prev.entry.titulo}</span></a>
-        <a href="/proyectos" class="py-3 font-bold text-navy underline underline-offset-4">Todos los proyectos</a>
-        <a href={`/proyectos/${next.slug}`} class="flex flex-col items-end gap-1 py-2 text-navy"><span class="text-sm text-slate-500" data-reveal="title">Siguiente</span><span class="text-[22px] font-bold" data-reveal="title">{next.entry.titulo}</span></a>
+        <a href={`/proyectos/${prev.slug}/`} class="flex flex-col gap-1 py-2 text-navy"><span class="text-sm text-slate-500" data-reveal="title">Anterior</span><span class="text-[22px] font-bold" data-reveal="title">{prev.entry.titulo}</span></a>
+        <a href="/proyectos/" class="py-3 font-bold text-navy underline underline-offset-4">Todos los proyectos</a>
+        <a href={`/proyectos/${next.slug}/`} class="flex flex-col items-end gap-1 py-2 text-navy"><span class="text-sm text-slate-500" data-reveal="title">Siguiente</span><span class="text-[22px] font-bold" data-reveal="title">{next.entry.titulo}</span></a>
       </div>
     </nav>
   )}

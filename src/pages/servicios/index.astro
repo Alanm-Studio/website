@@ -7,8 +7,8 @@ const servicios = await getServicios();
 const inicio = await reader.singletons.inicio.read();
 const site = Astro.site!;
 const jsonLd = [
-  breadcrumbJsonLd(site, [{ nombre: 'Inicio', path: '/' }, { nombre: 'Servicios', path: '/servicios' }]),
-  { '@context': 'https://schema.org', '@type': 'ItemList', itemListElement: servicios.map((s, i) => ({ '@type': 'ListItem', position: i + 1, name: s.entry.titulo, url: new URL(`/servicios/${s.slug}`, site).href })) },
+  breadcrumbJsonLd(site, [{ nombre: 'Inicio', path: '/' }, { nombre: 'Servicios', path: '/servicios/' }]),
+  { '@context': 'https://schema.org', '@type': 'ItemList', itemListElement: servicios.map((s, i) => ({ '@type': 'ListItem', position: i + 1, name: s.entry.titulo, url: new URL(`/servicios/${s.slug}/`, site).href })) },
 ];
 ---
 <Site title="Servicios de diseño y comunicación" description="Diseño de marca, redes sociales y marketing, manual de marca, diseño editorial y sitios web. Estudio de diseño en Trenque Lauquen, Buenos Aires." jsonLd={jsonLd}>
@@ -20,7 +20,7 @@ const jsonLd = [
     <ul class="m-0 list-none p-0">
       {servicios.map(({ slug, entry }, i) => (
         <li class="border-t border-cyan">
-          <a href={`/servicios/${slug}`} class="group grid grid-cols-1 gap-x-8 gap-y-3 py-8 text-navy md:grid-cols-[140px_minmax(0,1fr)_440px]">
+          <a href={`/servicios/${slug}/`} class="group grid grid-cols-1 gap-x-8 gap-y-3 py-8 text-navy md:grid-cols-[140px_minmax(0,1fr)_440px]">
             <span class="text-4xl leading-none font-bold tracking-[-0.02em]">{String(i + 1).padStart(2, '0')}</span>
             <span class="text-[clamp(36px,4vw,56px)] leading-none font-bold tracking-[-0.025em] text-orange group-hover:underline" data-reveal="title">{entry.titulo}</span>
             <span class="text-base leading-normal font-bold" data-reveal="text">{entry.descripcion}</span>

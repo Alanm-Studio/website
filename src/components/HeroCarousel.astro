@@ -8,7 +8,7 @@ const proyectos = (await getProyectos()).filter((p) => p.entry.destacado && (p.e
   <div class="no-scrollbar relative mx-auto flex max-w-[1280px] snap-x snap-mandatory gap-5 overflow-x-auto scroll-smooth scroll-px-6 px-6 focus-visible:outline-3 focus-visible:outline-orange"
     tabindex="0" aria-label="Proyectos destacados, desplazable" data-hc-track>
     {proyectos.map((p) => (
-      <a href={`/proyectos/${p.slug}`} class="group flex flex-[0_0_78%] snap-start flex-col gap-3 text-navy sm:flex-[0_0_300px]" data-hc-card>
+      <a href={`/proyectos/${p.slug}/`} class="group flex flex-[0_0_78%] snap-start flex-col gap-3 text-navy sm:flex-[0_0_300px]" data-hc-card>
         <div class="aspect-[4/5] overflow-hidden rounded-md bg-slate-100">
           <img src={p.entry.miniatura || p.entry.portada} alt={p.entry.galeria[0]?.alt || p.entry.titulo} width="640" height="800" loading="lazy" decoding="async"
             class="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.02] motion-reduce:transition-none" />
