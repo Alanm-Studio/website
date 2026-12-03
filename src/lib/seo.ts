@@ -15,7 +15,7 @@ export async function getAjustes() {
 export async function organizationJsonLd(site: URL) {
   const a = await getAjustes();
   const servicios = (await reader.collections.servicios.all()).map((s) => s.entry.titulo);
-  const sameAs = [a?.instagram, a?.behance, a?.linkedin].filter(Boolean);
+  const sameAs = [a?.instagram, a?.behance, a?.linkedin, 'https://g.page/r/CeT5B9NEoMcTECE'].filter(Boolean);
   return {
     '@context': 'https://schema.org',
     '@type': 'ProfessionalService',
