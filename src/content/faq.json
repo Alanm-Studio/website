@@ -1,10 +1,95 @@
-[
-  { "pregunta": "¿Qué hace un estudio de diseño gráfico y branding?", "respuesta": "Creamos y ordenamos la imagen de una marca: el logo, los colores, la tipografía y todas las piezas donde aparece, desde la papelería y la cartelería hasta las redes sociales y el sitio web. El objetivo es que tu negocio se vea profesional y se reconozca en cada punto de contacto." },
-  { "pregunta": "¿Dónde está el estudio? ¿Trabajan solo en Trenque Lauquen?", "respuesta": "Estamos en Trenque Lauquen, provincia de Buenos Aires. Trabajamos con marcas de toda la región (Pehuajó, 9 de Julio, Carlos Casares, Bolívar, Chivilcoy) y con clientes de todo el país de forma remota." },
-  { "pregunta": "¿Qué servicios de diseño ofrecen?", "respuesta": "Diseño de marca e identidad visual, sistemas visuales, diseño editorial (informes, revistas, catálogos), marketing y contenido para redes sociales, y diseño de páginas web." },
-  { "pregunta": "¿Qué diferencia hay entre un logo y una identidad de marca?", "respuesta": "El logo es la firma de tu marca. La identidad es todo el sistema que la acompaña: colores, tipografías, imágenes, tono y las reglas para aplicarlos en cada pieza. Un buen logo solo no alcanza; la identidad es lo que hace que tu marca se vea igual de profesional en un cartel, en Instagram o en tu sitio web." },
-  { "pregunta": "¿Cómo es el proceso de trabajo?", "respuesta": "Empezamos con una reunión para conocer tu negocio y tus objetivos. Después presentamos una propuesta de diseño, la ajustamos con tus comentarios y te entregamos los archivos finales listos para usar." },
-  { "pregunta": "¿Diseñan páginas web?", "respuesta": "Sí. Diseñamos sitios a medida, rápidos y preparados para aparecer en Google, con la misma identidad que el resto de tu marca." },
-  { "pregunta": "¿Trabajan con empresas grandes o también con emprendimientos?", "respuesta": "Con los dos. Trabajamos para marcas como Cencosud, Peugeot, PromArgentina y Marca País Argentina, y también para comercios, profesionales y emprendimientos de la zona." },
-  { "pregunta": "¿Cómo pido un presupuesto?", "respuesta": "Escribinos por WhatsApp o desde el formulario de contacto contándonos qué necesitás. Te respondemos a la brevedad." }
-]
+{
+  "titulo": "¿Cómo trabajamos?",
+  "bajada": "Te acompañamos desde la idea inicial hasta su implementación, combinando estrategia, diseño y comunicación para crear soluciones que aporten valor a tu negocio.",
+  "preguntas": [
+    {
+      "pregunta": "¿Cómo puede ayudar el diseño a mi marca o negocio?",
+      "respuesta": [
+        "El diseño permite construir una identidad reconocible, comunicar mejor lo que ofrecés y generar una imagen profesional en cada punto de contacto con tus clientes. Trabajamos para que cada decisión visual tenga un propósito y acompañe los objetivos de tu negocio."
+      ]
+    },
+    {
+      "pregunta": "¿Qué servicios podemos desarrollar juntos?",
+      "respuesta": [
+        "Ofrecemos soluciones integrales de diseño y comunicación en cinco áreas:",
+        {
+          "lista": [
+            [
+              "Marca",
+              "estrategia, posicionamiento, naming e identidad visual."
+            ],
+            [
+              "Sistema visual",
+              "manuales de marca, aplicaciones gráficas, señalética y plantillas."
+            ],
+            [
+              "Marketing",
+              "campañas, redes sociales, publicidad, eventos, merchandising y stands."
+            ],
+            [
+              "Editorial",
+              "libros, revistas, catálogos, informes y publicaciones."
+            ],
+            [
+              "Web",
+              "sitios institucionales, landing pages y diseño de interfaces."
+            ]
+          ]
+        },
+        "Podemos trabajar en un proyecto puntual o integrar diferentes servicios según tus necesidades."
+      ]
+    },
+    {
+      "pregunta": "¿Trabajan con marcas nuevas o empresas que ya están en actividad?",
+      "respuesta": [
+        "Con ambas. Acompañamos emprendimientos que buscan construir su identidad desde cero y empresas que necesitan renovar su imagen, ordenar su comunicación o desarrollar nuevas herramientas para crecer y posicionarse."
+      ]
+    },
+    {
+      "pregunta": "¿Dónde está el estudio? ¿Trabajan en todo el país?",
+      "respuesta": [
+        "Tenemos base en Trenque Lauquen y Buenos Aires, pero trabajamos con marcas y empresas de todo el país. Desarrollamos proyectos de manera presencial o remota, adaptándonos a las necesidades de cada cliente."
+      ]
+    },
+    {
+      "pregunta": "¿Cómo es el proceso de trabajo?",
+      "respuesta": [
+        "Comenzamos con una charla para conocer tu negocio, entender tus objetivos y definir qué necesitás. Luego presentamos una propuesta con el alcance, las etapas, los tiempos y el presupuesto. Una vez aprobada, avanzamos con el desarrollo creativo, las presentaciones, los ajustes y la entrega final."
+      ]
+    },
+    {
+      "pregunta": "¿Qué recibo al contratar un proyecto de identidad de marca?",
+      "respuesta": [
+        "Desarrollamos una identidad que representa la personalidad y los valores de tu negocio. El proyecto puede incluir estrategia, naming, logotipo, paleta cromática, tipografías y recursos gráficos.",
+        "Recibís las versiones de la marca, sus elementos visuales y los archivos digitales listos para aplicar en diferentes soportes, junto con las pautas de uso acordadas."
+      ]
+    },
+    {
+      "pregunta": "¿Cómo pueden ayudarme a mejorar la comunicación de mi empresa?",
+      "respuesta": [
+        "Desarrollamos sistemas visuales y piezas de comunicación para que tu marca mantenga una presencia coherente y profesional. Diseñamos campañas, contenidos para redes sociales, materiales publicitarios, merchandising, stands y aplicaciones gráficas.",
+        "Recibís las piezas adaptadas a los formatos y canales de comunicación definidos para cada proyecto."
+      ]
+    },
+    {
+      "pregunta": "¿También desarrollan publicaciones y páginas web?",
+      "respuesta": [
+        "Sí. Diseñamos publicaciones editoriales como libros, catálogos, revistas e informes, tanto impresos como digitales. También desarrollamos sitios institucionales, páginas comerciales y landing pages.",
+        "En ambos casos recibís archivos finales listos para su implementación: publicaciones preparadas para impresión o distribución digital y sitios web publicados y adaptados a distintos dispositivos."
+      ]
+    },
+    {
+      "pregunta": "¿Qué necesitamos de vos para empezar?",
+      "respuesta": [
+        "Principalmente, conocer tu negocio, tus objetivos y qué querés comunicar. Según el proyecto, podemos necesitar textos, imágenes, logotipos, materiales existentes o referencias. No hace falta que tengas todo resuelto: te acompañamos para definir los contenidos y recursos necesarios."
+      ]
+    },
+    {
+      "pregunta": "¿Cómo solicito un presupuesto y qué incluye?",
+      "respuesta": [
+        "Cada proyecto tiene necesidades diferentes. Por eso, elaboramos presupuestos personalizados según el servicio, el alcance y los entregables. Recibís una propuesta detallada con las etapas, los tiempos estimados y las condiciones de trabajo.",
+        "Una vez finalizado el proyecto, entregamos los archivos acordados, organizados y listos para utilizar."
+      ]
+    }
+  ]
+}
