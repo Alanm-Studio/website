@@ -114,6 +114,22 @@ function letras() {
   });
 }
 
+// Tarjetas que entran deslizándose desde abajo con un fundido, una tras otra, al llegar a su sección.
+function slideIn() {
+  document.querySelectorAll<HTMLElement>('[data-slide-group]').forEach((grupo) => {
+    const items = grupo.querySelectorAll<HTMLElement>('[data-slide-in]');
+    if (!items.length) return;
+    gsap.from(items, {
+      y: 80,
+      autoAlpha: 0,
+      duration: 1.1,
+      ease: 'expo.out',
+      stagger: 0.14,
+      scrollTrigger: { trigger: grupo, start: 'top 85%', once: true },
+    });
+  });
+}
+
 function zoom() {
   document.querySelectorAll<HTMLElement>('[data-zoom]').forEach((frame) => {
     const img = frame.querySelector('img, [data-zoom-media]');
@@ -132,6 +148,7 @@ if (!reduced) {
     reveal();
     letras();
     zoom();
+    slideIn();
     ScrollTrigger.refresh();
   });
 } else {
