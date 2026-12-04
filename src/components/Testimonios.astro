@@ -7,6 +7,13 @@ const temas = [
   { card: 'bg-slate-50 text-navy', pill: 'bg-slate-200', av: 'bg-navy text-white' },
   { card: 'bg-navy text-white', pill: 'bg-white/15', av: 'bg-cyan text-navy' },
 ];
+// Recorta la reseña en la última palabra antes de ~190 caracteres; el resto se muestra con "ver más".
+const LIMITE = 190;
+const partir = (t: string) => {
+  if (t.length <= LIMITE + 40) return [t, ''];
+  const corte = t.lastIndexOf(' ', LIMITE);
+  return [t.slice(0, corte), t.slice(corte + 1)];
+};
 const estrella = 'M12 2l3 6.9 7.5.6-5.7 4.9 1.7 7.3L12 17.8 5.5 21.7l1.7-7.3L1.5 9.5 9 8.9z';
 ---
 <section id="testimonios" aria-labelledby="tst-t" class="bg-[#0D1830] py-20 text-white md:py-28">
@@ -21,6 +28,7 @@ const estrella = 'M12 2l3 6.9 7.5.6-5.7 4.9 1.7 7.3L12 17.8 5.5 21.7l1.7-7.3L1.5
     <div class="grid gap-5 md:grid-cols-3" data-no-reveal data-slide-group>
       {testimonios.map((t, i) => {
         const c = temas[i % temas.length];
+        const [ini, resto] = partir(t.texto);
         return (
           <figure data-slide-in class:list={['m-0 flex flex-col gap-5 rounded-[22px] p-7', c.card]}>
             <div class="flex items-center justify-between gap-3">
@@ -29,7 +37,9 @@ const estrella = 'M12 2l3 6.9 7.5.6-5.7 4.9 1.7 7.3L12 17.8 5.5 21.7l1.7-7.3L1.5
             </div>
             <div class="flex flex-1 flex-col gap-3.5">
               <svg aria-hidden="true" width="22" height="18" viewBox="0 0 48 40" fill="currentColor"><path d="M0 40V22C0 9 7 1 19 0v8c-6 1-9 5-9 12h9v20H0zm29 0V22C29 9 36 1 48 0v8c-6 1-9 5-9 12h9v20H29z" /></svg>
-              <blockquote class="m-0 text-lg leading-[1.45]">{t.texto}</blockquote>
+              <blockquote class="m-0 text-lg leading-[1.45]" data-tst>
+                {ini}{resto && <><span data-tst-dots>… </span><span data-tst-rest hidden> {resto}</span> <button type="button" data-tst-more aria-expanded="false" class="cursor-pointer font-bold underline underline-offset-4 hover:no-underline">ver más</button></>}
+              </blockquote>
             </div>
             <figcaption class="flex flex-col gap-1.5 border-l-2 border-current pl-3.5">
               <span class="text-lg font-bold">{t.nombre}</span>
@@ -42,3 +52,19 @@ const estrella = 'M12 2l3 6.9 7.5.6-5.7 4.9 1.7 7.3L12 17.8 5.5 21.7l1.7-7.3L1.5
     </div>
   </div>
 </section>
+
+<script>
+  // "Ver más / ver menos" de cada reseña: el texto completo siempre está en la página.
+  document.querySelectorAll<HTMLButtonElement>('[data-tst-more]').forEach((btn) => {
+    const q = btn.closest('[data-tst]');
+    const rest = q?.querySelector<HTMLElement>('[data-tst-rest]');
+    const dots = q?.querySelector<HTMLElement>('[data-tst-dots]');
+    btn.addEventListener('click', () => {
+      const abrir = btn.getAttribute('aria-expanded') !== 'true';
+      btn.setAttribute('aria-expanded', String(abrir));
+      if (rest) rest.hidden = !abrir;
+      if (dots) dots.hidden = abrir;
+      btn.textContent = abrir ? 'ver menos' : 'ver más';
+    });
+  });
+</script>
