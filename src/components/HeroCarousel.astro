@@ -43,6 +43,14 @@ const proyectos = (await getProyectos()).filter((p) => p.entry.miniatura || p.en
     };
     prev?.addEventListener('click', () => tr.scrollBy({ left: -step() }));
     next?.addEventListener('click', () => tr.scrollBy({ left: step() }));
+    // En pantallas anchas arranca en la segunda tarjeta: la primera asoma a la izquierda y el carrusel
+    // se ve centrado, con tarjetas a ambos lados. En pantallas angostas quedaría solo una franjita, así que no.
+    const pad = parseFloat(getComputedStyle(tr).paddingLeft) || 0;
+    if (pad >= 96 && tr.querySelectorAll('[data-hc-card]').length > 3) {
+      tr.style.scrollBehavior = 'auto';
+      tr.scrollLeft = step();
+      tr.style.scrollBehavior = '';
+    }
     tr.addEventListener('scroll', upd, { passive: true });
     window.addEventListener('resize', upd);
     upd();
