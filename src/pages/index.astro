@@ -6,6 +6,7 @@ import HeroCarousel from '../components/HeroCarousel.astro';
 import Marquee from '../components/Marquee.astro';
 import Servicios from '../components/Servicios.astro';
 import Historias from '../components/Historias.astro';
+import Testimonios from '../components/Testimonios.astro';
 import Arrow from '../components/Arrow.astro';
 import { reader } from '../lib/cms';
 import { getAjustes, organizationJsonLd, websiteJsonLd } from '../lib/seo';
@@ -39,6 +40,7 @@ const seo = {
     <HeroCarousel />
     <Marquee />
     <Servicios encabezado={false} />
+    <Testimonios />
     <Historias />
   </Site>
 )}
