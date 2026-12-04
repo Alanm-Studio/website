@@ -7,8 +7,6 @@ import Marquee from '../components/Marquee.astro';
 import Servicios from '../components/Servicios.astro';
 import Historias from '../components/Historias.astro';
 import Testimonios from '../components/Testimonios.astro';
-import Faq from '../components/Faq.astro';
-import faq from '../content/faq.json';
 import Arrow from '../components/Arrow.astro';
 import { reader } from '../lib/cms';
 import { getAjustes, organizationJsonLd, websiteJsonLd } from '../lib/seo';
@@ -16,12 +14,7 @@ import { getAjustes, organizationJsonLd, websiteJsonLd } from '../lib/seo';
 const site = Astro.site!;
 const ajustes = await getAjustes();
 const inicio = await reader.singletons.inicio.read();
-const faqJsonLd = {
-  '@context': 'https://schema.org',
-  '@type': 'FAQPage',
-  mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.pregunta, acceptedAnswer: { '@type': 'Answer', text: f.respuesta } })),
-};
-const jsonLd = [await organizationJsonLd(site), websiteJsonLd(site, ajustes?.seoSitio?.nombre || 'Alan Marino Studio'), faqJsonLd];
+const jsonLd = [await organizationJsonLd(site), websiteJsonLd(site, ajustes?.seoSitio?.nombre || 'Alan Marino Studio')];
 const seo = {
   rawTitle: inicio?.seo?.titulo || 'Alan Marino Studio — Branding, diseño web y comunicación',
   description: inicio?.seo?.descripcion || undefined,
@@ -49,6 +42,5 @@ const seo = {
     <Servicios encabezado={false} />
     <Testimonios />
     <Historias />
-    <Faq />
   </Site>
 )}
