@@ -5,24 +5,22 @@ import faq from '../content/faq.json';
 type Bloque = string | { lista: string[][] };
 ---
 <section id="como-trabajamos" aria-labelledby="faq-t" class="bg-navy py-20 text-white md:py-28">
-  <div class="mx-auto max-w-[1280px] px-6">
-    <div class="mb-12 flex flex-wrap items-end justify-between gap-x-12 gap-y-6 md:mb-14">
-      <div class="flex max-w-[760px] flex-col gap-4">
-        <h2 id="faq-t" class="m-0 text-[clamp(40px,5vw,64px)] leading-[0.95] font-bold tracking-[-0.045em]">{faq.titulo}</h2>
-        <p class="m-0 text-lg leading-[1.55] text-[#C9D6E8] md:text-[19px]">{faq.bajada}</p>
-      </div>
-      <a href="/contacto/" class="inline-flex min-h-12 items-center justify-center rounded-md bg-cyan px-7 text-base font-bold text-navy hover:bg-white">Hablemos</a>
+  <div class="mx-auto grid max-w-[1280px] gap-10 px-6 md:grid-cols-[minmax(0,4fr)_minmax(0,7fr)] md:gap-16">
+    <div class="flex flex-col items-start gap-5 md:sticky md:top-28 md:self-start">
+      <h2 id="faq-t" class="m-0 text-[clamp(40px,5vw,64px)] leading-[0.95] font-bold tracking-[-0.045em]">{faq.titulo}</h2>
+      <p class="m-0 max-w-[400px] text-lg leading-[1.55] text-[#C9D6E8]">{faq.bajada}</p>
+      <a href="/contacto/" class="mt-2 inline-flex min-h-12 items-center justify-center rounded-md bg-cyan px-7 text-base font-bold text-navy hover:bg-white">Hablemos</a>
     </div>
     <div class="border-b border-[#34507A]" data-no-reveal>
       {faq.preguntas.map((f, i) => (
         <details class="group border-t border-[#34507A]" open={i === 0}>
-          <summary class="flex cursor-pointer list-none items-center justify-between gap-6 py-6 text-[19px] leading-[1.25] font-bold tracking-[-0.01em] md:py-[26px] md:text-2xl [&::-webkit-details-marker]:hidden">
-            <span class="flex gap-4 md:gap-[18px]"><span class="text-cyan tabular-nums">{String(i + 1).padStart(2, '0')}</span><span>{f.pregunta}</span></span>
+          <summary class="flex cursor-pointer list-none items-center justify-between gap-6 py-6 text-[19px] leading-[1.25] font-bold tracking-[-0.01em] md:py-6 md:text-[21px] [&::-webkit-details-marker]:hidden">
+            <span class="flex gap-4"><span class="text-cyan tabular-nums">{String(i + 1).padStart(2, '0')}</span><span>{f.pregunta}</span></span>
             <span aria-hidden="true" class="flex h-9 w-9 flex-none items-center justify-center rounded-full border border-current transition-colors group-hover:border-cyan group-hover:text-cyan">
               <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 7h12" /><path d="M7 1v12" class="group-open:hidden" /></svg>
             </span>
           </summary>
-          <div class="flex max-w-[860px] flex-col gap-3 pb-7 text-[17px] leading-[1.6] text-[#C9D6E8] md:pl-[50px] md:text-lg">
+          <div class="flex max-w-[860px] flex-col gap-3 pb-7 text-[17px] leading-[1.6] text-[#C9D6E8] md:pl-10 md:text-[17px]">
             {(f.respuesta as Bloque[]).map((b) =>
               typeof b === 'string' ? <p class="m-0">{b}</p> : (
                 <ul class="m-0 flex list-none flex-col gap-2 p-0">
