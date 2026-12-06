@@ -9,7 +9,8 @@ const redes = [
   { label: 'Behance', href: a?.behance },
   { label: 'LinkedIn', href: a?.linkedin },
 ].filter((r) => r.href);
-const MENU = [...NAV, { href: '/contacto/', label: 'Contacto' }];
+// En el menú móvil Contacto no va como ítem: ya está el botón "Hablemos" abajo, que lleva al mismo lugar.
+const MENU = [...NAV];
 const path = Astro.url.pathname.replace(/\/$/, '') || '/';
 const dark = !!Astro.props.dark;
 const isCurrent = (href: string) => { if (href.includes('#')) return false; const h = href.replace(/\/$/, '') || '/'; return path === h || path.startsWith(h + '/'); };
