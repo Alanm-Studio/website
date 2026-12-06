@@ -1,7 +1,11 @@
 ---
 // Carrusel con todos los proyectos (debajo del hero de Inicio).
 import { getProyectos } from '../lib/cms';
-const proyectos = (await getProyectos()).filter((p) => p.entry.miniatura || p.entry.portada);
+import carrusel from '../content/carrusel-inicio.json';
+// Primero los proyectos elegidos (carrusel-inicio.json), en ese orden; después el resto.
+const todos = (await getProyectos()).filter((p) => p.entry.miniatura || p.entry.portada);
+const rank = (slug: string) => { const i = carrusel.primeros.indexOf(slug); return i === -1 ? Infinity : i; };
+const proyectos = todos.map((p, i) => ({ p, i })).sort((a, b) => rank(a.p.slug) - rank(b.p.slug) || a.i - b.i).map((x) => x.p);
 ---
 {proyectos.length > 0 && (
 <section aria-label="Proyectos destacados" class="pt-2 pb-16 md:pb-24">
@@ -47,6 +51,9 @@ const proyectos = (await getProyectos()).filter((p) => p.entry.miniatura || p.en
     // se ve centrado, con tarjetas a ambos lados. En pantallas angostas quedaría solo una franjita, así que no.
     const pad = parseFloat(getComputedStyle(tr).paddingLeft) || 0;
     if (pad >= 96 && tr.querySelectorAll('[data-hc-card]').length > 3) {
+      // La que asoma a la izquierda es la última del listado, así el primer proyecto elegido queda entero y alineado.
+      const cards = tr.querySelectorAll<HTMLElement>('[data-hc-card]');
+      tr.prepend(cards[cards.length - 1]);
       tr.style.scrollBehavior = 'auto';
       tr.scrollLeft = step();
       tr.style.scrollBehavior = '';

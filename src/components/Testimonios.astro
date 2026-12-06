@@ -7,8 +7,8 @@ const temas = [
   { card: 'bg-slate-50 text-navy', pill: 'bg-slate-200', av: 'bg-navy text-white' },
   { card: 'bg-navy text-white', pill: 'bg-white/15', av: 'bg-cyan text-navy' },
 ];
-// Recorta la reseña en la última palabra antes de ~190 caracteres; el resto se muestra con "ver más".
-const LIMITE = 190;
+// Recorta la reseña en la última palabra antes de ~130 caracteres; el resto se muestra con "ver más".
+const LIMITE = 130;
 const partir = (t: string) => {
   if (t.length <= LIMITE + 40) return [t, ''];
   const corte = t.lastIndexOf(' ', LIMITE);
@@ -37,7 +37,7 @@ const estrella = 'M12 2l3 6.9 7.5.6-5.7 4.9 1.7 7.3L12 17.8 5.5 21.7l1.7-7.3L1.5
             </div>
             <div class="flex flex-1 flex-col gap-3.5">
               <svg aria-hidden="true" width="22" height="18" viewBox="0 0 48 40" fill="currentColor"><path d="M0 40V22C0 9 7 1 19 0v8c-6 1-9 5-9 12h9v20H0zm29 0V22C29 9 36 1 48 0v8c-6 1-9 5-9 12h9v20H29z" /></svg>
-              <blockquote class="m-0 text-lg leading-[1.45]" data-tst>
+              <blockquote class="m-0 text-base leading-[1.45] md:text-lg" data-tst>
                 {ini}{resto && <><span data-tst-dots>… </span><span data-tst-rest hidden> {resto}</span> <button type="button" data-tst-more aria-expanded="false" class="cursor-pointer font-bold underline underline-offset-4 hover:no-underline">ver más</button></>}
               </blockquote>
             </div>
