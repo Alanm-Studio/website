@@ -9,57 +9,68 @@ const proyectos = todos.map((p, i) => ({ p, i })).sort((a, b) => rank(a.p.slug) 
 ---
 {proyectos.length > 0 && (
 <section aria-label="Proyectos destacados" class="pt-2 pb-16 md:pb-24">
-  <div class="no-scrollbar relative flex w-full snap-x snap-mandatory gap-5 overflow-x-auto scroll-smooth focus-visible:outline-3 focus-visible:outline-orange"
-    style="--hc-pad:max(1.5rem,calc((100% - 1280px) / 2 + 1.5rem));padding-inline:var(--hc-pad);scroll-padding-inline:var(--hc-pad)"
+  <div class="no-scrollbar relative flex w-full gap-5 overflow-x-auto focus-visible:outline-3 focus-visible:outline-orange"
+    style="--hc-pad:max(1.5rem,calc((100% - 1280px) / 2 + 1.5rem));padding-inline:var(--hc-pad)"
     tabindex="0" aria-label="Proyectos destacados, desplazable" data-hc-track>
-    {proyectos.map((p) => (
-      <a href={`/proyectos/${p.slug}/`} class="group flex flex-[0_0_78%] snap-start flex-col gap-3 text-navy sm:flex-[0_0_300px]" data-hc-card>
+    {[0, 1].map((copia) => proyectos.map((p) => (
+      <a href={`/proyectos/${p.slug}/`} class="group flex flex-[0_0_78%] flex-col gap-3 text-navy sm:flex-[0_0_300px]" data-hc-card={copia === 0 ? '' : 'copia'}
+        aria-hidden={copia === 1 ? 'true' : undefined} tabindex={copia === 1 ? -1 : undefined}>
         <div class="aspect-[4/5] overflow-hidden rounded-md bg-slate-100">
-          <img src={p.entry.miniatura || p.entry.portada} alt={p.entry.galeria[0]?.alt || p.entry.titulo} width="640" height="800" loading="lazy" decoding="async"
+          <img src={p.entry.miniatura || p.entry.portada} alt={copia === 1 ? '' : (p.entry.galeria[0]?.alt || p.entry.titulo)} width="640" height="800" loading="lazy" decoding="async"
             class="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.02] motion-reduce:transition-none" />
         </div>
         <span class="text-lg font-bold" data-reveal="title">{p.entry.titulo}</span>
         <span class="-mt-2 text-sm text-slate-500" data-reveal="text">{p.servicioTitulo}</span>
       </a>
-    ))}
-  </div>
-  <div class="mx-auto mt-5 flex max-w-[1280px] justify-end gap-2 px-6">
-    <button type="button" data-hc-prev aria-label="Proyecto anterior" class="flex h-12 w-12 items-center justify-center rounded-md border border-cyan bg-white text-navy disabled:cursor-default disabled:opacity-35">
-      <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
-    </button>
-    <button type="button" data-hc-next aria-label="Proyecto siguiente" class="flex h-12 w-12 items-center justify-center rounded-md border border-cyan bg-white text-navy disabled:cursor-default disabled:opacity-35">
-      <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
-    </button>
+    )))}
   </div>
 </section>
 )}
 <script>
-  // Flechas: avanzan de a una tarjeta y se desactivan en los extremos.
+  // Movimiento continuo de derecha a izquierda, como la tira de logos. Las tarjetas están dos veces:
+  // al llegar al final de la primera tanda se vuelve atrás exactamente una tanda y el salto no se ve.
+  // Se pausa con el mouse encima, con foco de teclado, mientras se desliza con el dedo y fuera de pantalla.
+  // Con "reducir movimiento" queda quieto y se recorre deslizando.
   const tr = document.querySelector<HTMLElement>('[data-hc-track]');
-  const prev = document.querySelector<HTMLButtonElement>('[data-hc-prev]');
-  const next = document.querySelector<HTMLButtonElement>('[data-hc-next]');
   if (tr) {
-    const step = () => (tr.querySelector<HTMLElement>('[data-hc-card]')?.getBoundingClientRect().width ?? 300) + 20;
-    const upd = () => {
-      const max = tr.scrollWidth - tr.clientWidth;
-      if (prev) prev.disabled = tr.scrollLeft <= 2;
-      if (next) next.disabled = tr.scrollLeft >= max - 2;
+    const VEL = 40; // px por segundo
+    const primera = tr.querySelector<HTMLElement>('[data-hc-card=""]');
+    const copia = tr.querySelector<HTMLElement>('[data-hc-card="copia"]');
+    const periodo = () => (copia && primera ? copia.offsetLeft - primera.offsetLeft : 0);
+    const quieto = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let pos = tr.scrollLeft;
+    let pausa = false;
+    let tocando = false;
+    let visible = true;
+    let soltado = 0;
+    let ultimo = 0;
+    let propio = false;
+    const tick = (t: number) => {
+      const dt = ultimo ? Math.min(t - ultimo, 100) / 1000 : 0;
+      ultimo = t;
+      const per = periodo();
+      if (!pausa && !tocando && visible && !quieto.matches && t > soltado && per > 0) {
+        pos += VEL * dt;
+        if (pos >= per) pos -= per;
+        propio = true;
+        tr.scrollLeft = pos;
+      }
+      requestAnimationFrame(tick);
     };
-    prev?.addEventListener('click', () => tr.scrollBy({ left: -step() }));
-    next?.addEventListener('click', () => tr.scrollBy({ left: step() }));
-    // En pantallas anchas arranca en la segunda tarjeta: la primera asoma a la izquierda y el carrusel
-    // se ve centrado, con tarjetas a ambos lados. En pantallas angostas quedaría solo una franjita, así que no.
-    const pad = parseFloat(getComputedStyle(tr).paddingLeft) || 0;
-    if (pad >= 96 && tr.querySelectorAll('[data-hc-card]').length > 3) {
-      // La que asoma a la izquierda es la última del listado, así el primer proyecto elegido queda entero y alineado.
-      const cards = tr.querySelectorAll<HTMLElement>('[data-hc-card]');
-      tr.prepend(cards[cards.length - 1]);
-      tr.style.scrollBehavior = 'auto';
-      tr.scrollLeft = step();
-      tr.style.scrollBehavior = '';
-    }
-    tr.addEventListener('scroll', upd, { passive: true });
-    window.addEventListener('resize', upd);
-    upd();
+    // Si la persona desliza a mano, el movimiento sigue desde donde lo dejó.
+    tr.addEventListener('scroll', () => {
+      if (propio) { propio = false; return; }
+      const per = periodo();
+      if (per > 0 && tr.scrollLeft >= per) tr.scrollLeft -= per;
+      pos = tr.scrollLeft;
+    }, { passive: true });
+    tr.addEventListener('mouseenter', () => (pausa = true));
+    tr.addEventListener('mouseleave', () => (pausa = false));
+    tr.addEventListener('focusin', () => (pausa = true));
+    tr.addEventListener('focusout', () => (pausa = false));
+    tr.addEventListener('touchstart', () => (tocando = true), { passive: true });
+    tr.addEventListener('touchend', () => { tocando = false; soltado = performance.now() + 2500; }, { passive: true });
+    new IntersectionObserver(([e]) => (visible = e.isIntersecting)).observe(tr);
+    requestAnimationFrame(tick);
   }
 </script>

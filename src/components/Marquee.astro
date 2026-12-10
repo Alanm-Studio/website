@@ -23,7 +23,8 @@ const loop = [...marcas, ...marcas];
 </section>
 )}
 <style>
-  @keyframes mqL { from { transform: translate3d(0,0,0); } to { transform: translate3d(-50%,0,0); } }
+  /* Los logos van de izquierda a derecha, al revés que el carrusel de proyectos de arriba. */
+  @keyframes mqL { from { transform: translate3d(-50%,0,0); } to { transform: translate3d(0,0,0); } }
   .mq { animation: mqL 30s linear infinite; will-change: transform; backface-visibility: hidden; }
   .mq-wrap:hover .mq { animation-play-state: paused; }
   @media (prefers-reduced-motion: reduce) { .mq { animation: none; flex-wrap: wrap; justify-content: center; width: auto; } }
