@@ -1,5 +1,17 @@
 [
   {
+    "nombre": "Lautaro Estevez",
+    "servicio": "Marca · Web",
+    "texto": "Les acerque mis inquietudes y a partir de ahí desarrollamos el primer proyecto de sitio web. Realizaron el diseño de mi marca y gracias al impulso de Alexis logre consolidar y posicionar mis servicios profesionales. Gran equipo de trabajo."
+  },
+  {
+    "nombre": "Héctor Gómez",
+    "empresa": "El Conde",
+    "servicio": "Marca · Marketing",
+    "proyecto": "el-conde",
+    "texto": "Nos dedicamos a la Restauración de Muebles en forma artesanal, siendo nuestro nombre \"EL CONDE\" (Marcelo Salomon y Ricardo Gómez), en homenaje a quien nos enseñó el arte de lustrar JORGE RUBEN CORVALAN. Decidimos con mi socio encomendar a una persona para poder hacer conocer mediante la comunicación visual nuestro trabajo. Gracias a ALAN MARINO conseguimos el objetivo de ampliar nuestra clientela. Por todo esto queremos hacer conocer a esta persona para que la tengan en cuenta para el crecimiento de sus empresas."
+  },
+  {
     "nombre": "Agustín Bavaud",
     "empresa": "Nitsuga Pádel",
     "servicio": "Marca · Redes",

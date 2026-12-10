@@ -33,7 +33,7 @@ const estrella = 'M12 2l3 6.9 7.5.6-5.7 4.9 1.7 7.3L12 17.8 5.5 21.7l1.7-7.3L1.5
           <figure data-slide-in class:list={['m-0 flex flex-col gap-5 rounded-[22px] p-7', c.card]}>
             <div class="flex items-center justify-between gap-3">
               <span aria-hidden="true" class:list={['flex h-10 w-10 flex-none items-center justify-center rounded-full text-[17px] font-bold', c.av]}>{t.nombre[0]}</span>
-              <span class:list={['rounded-full px-3.5 py-[7px] text-xs font-bold tracking-[0.06em] uppercase', c.pill]}>{t.empresa}</span>
+              <span class:list={['rounded-full px-3.5 py-[7px] text-xs font-bold tracking-[0.06em] uppercase', c.pill]}>{t.empresa ?? 'Google'}</span>
             </div>
             <div class="flex flex-1 flex-col gap-3.5">
               <svg aria-hidden="true" width="22" height="18" viewBox="0 0 48 40" fill="currentColor"><path d="M0 40V22C0 9 7 1 19 0v8c-6 1-9 5-9 12h9v20H0zm29 0V22C29 9 36 1 48 0v8c-6 1-9 5-9 12h9v20H29z" /></svg>
@@ -43,7 +43,7 @@ const estrella = 'M12 2l3 6.9 7.5.6-5.7 4.9 1.7 7.3L12 17.8 5.5 21.7l1.7-7.3L1.5
             </div>
             <figcaption class="flex flex-col gap-1.5 border-l-2 border-current pl-3.5">
               <span class="text-lg font-bold">{t.nombre}</span>
-              <a href={`/proyectos/${t.proyecto}/`} class="text-[13px] underline underline-offset-[3px] hover:no-underline">{t.empresa}</a>
+              {t.proyecto && <a href={`/proyectos/${t.proyecto}/`} class="text-[13px] underline underline-offset-[3px] hover:no-underline">{t.empresa}</a>}
               <span class="mt-1.5 flex"><span class:list={['rounded-full px-[11px] py-[5px] text-[11px] font-bold tracking-[0.05em] uppercase', c.pill]}>{t.servicio}</span></span>
             </figcaption>
           </figure>
