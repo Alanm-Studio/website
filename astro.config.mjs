@@ -23,11 +23,8 @@ export default defineConfig({
     }),
   ],
   adapter: vercel(),
-  redirects: {
-    "/proyectos/monograma-m": "/proyectos/mariano-martorano/",
-    "/proyectos/pos-foro": "/proyectos/foro-de-inversion-2016/",
-    "/proyectos/meridiano": "/proyectos/informe-actividades-icbc/",
-  },
+  // Las redirecciones (slugs viejos y barra final) viven en vercel.json,
+  // así cubren las URLs con y sin "/" al final.
   vite: {
     plugins: [tailwindcss()],
   },
