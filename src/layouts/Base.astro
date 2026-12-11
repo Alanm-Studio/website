@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css';
 import Seo from '../components/Seo.astro';
+import Analytics from '@vercel/analytics/astro';
 
 type SeoProps = import('astro/types').ComponentProps<typeof Seo>;
 interface Props extends SeoProps {}
@@ -17,6 +18,7 @@ const props = Astro.props;
     <script is:inline>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-VV81L3TPZF');</script>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <Seo {...props} />
+    <Analytics />
     <meta name="theme-color" content="#00C0E8" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
@@ -35,5 +37,6 @@ const props = Astro.props;
     <script>import '../scripts/smooth';</script>
     <script>import '../scripts/fx';</script>
     <script>import '../scripts/motion';</script>
+    <script>import '../scripts/contact-events';</script>
   </body>
 </html>
