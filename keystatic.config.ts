@@ -206,6 +206,8 @@ export default config({
         intro: fields.text({ label: 'Texto de introducción', multiline: true }),
         serviciosTitulo: fields.text({ label: 'Título de la sección Servicios' }),
         serviciosIntro: fields.text({ label: 'Texto de la sección Servicios', multiline: true }),
+        paginaServiciosTitulo: fields.text({ label: 'Página Servicios: título' }),
+        paginaServiciosIntro: fields.text({ label: 'Página Servicios: bajada (naranja)', multiline: true }),
         seo: seo('seo'),
       },
     }),
