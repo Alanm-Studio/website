@@ -23,7 +23,7 @@ export async function organizationJsonLd(site: URL) {
     name: a?.seoSitio?.nombre || 'Alan Marino Studio',
     url: site.href,
     logo: new URL('/logo.png', site).href,
-    image: new URL(a?.seoSitio?.imagen || '/og-default.png', site).href,
+    image: new URL(a?.seoSitio?.imagen || '/og-default.jpg', site).href,
     description: a?.seoSitio?.descripcion || undefined,
     email: a?.email || undefined,
     telephone: a?.whatsapp ? `+${a.whatsapp.replace(/\D/g, '')}` : undefined,
